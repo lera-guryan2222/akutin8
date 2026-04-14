@@ -1,8 +1,9 @@
-import { render, screen } from '@testing-library/react';
-import App from './App';
+const request = require('supertest');
+const app = require('./index');
 
-test('renders learn react link', () => {
-  render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+describe('GET /api/hello', () => {
+  it('should return status 200', async () => {
+    const response = await request(app).get('/api/hello');
+    expect(response.statusCode).toBe(200);
+  });
 });
